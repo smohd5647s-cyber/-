@@ -46,7 +46,6 @@
   .explanation { background: #fffbeb; border-right: 3px solid #f59e0b; padding: 10px 12px; border-radius: 6px; margin-top: 8px; font-size: .9rem; display: none; }
   .progress { text-align: center; font-weight: 700; color: #1e40af; margin-bottom: 15px; }
   .result { text-align: center; font-size: 1.2rem; font-weight: 700; color: #1e40af; margin-top: 15px; }
-  .hidden { display: none; }
 </style>
 </head>
 <body>
@@ -394,4 +393,41 @@ function answer(selected) {
   state.answered = true;
   const lesson = findLesson(state.lessonId);
   const q = lesson.questions[state.currentQ];
-  const fb = document
+  const fb = document.getElementById("feedback");
+  const showBtn = document.getElementById("showBtn");
+  const nextBtn = document.getElementById("nextBtn");
+
+  q.options.forEach((_, i) => {
+    const el = document.getElementById("opt-" + i);
+    if (i === q.answer) el.classList.add("correct");
+    else if (i === selected) el.classList.add("wrong");
+  });
+
+  if (selected === q.answer) {
+    state.score++;
+    fb.textContent = "✅ إجابة صحيحة!";
+    fb.className = "feedback correct";
+  } else {
+    fb.textContent = "❌ إجابة خاطئة. الإجابة الصحيحة: " + q.options[q.answer];
+    fb.className = "feedback wrong";
+  }
+
+  showBtn.style.display = "inline-block";
+  nextBtn.style.display = "inline-block";
+}
+
+function showExplanation() {
+  document.getElementById("explanation").style.display = "block";
+  document.getElementById("showBtn").style.display = "none";
+}
+
+function nextQuestion() {
+  state.currentQ++;
+  state.answered = false;
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
